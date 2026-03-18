@@ -1,0 +1,10 @@
+{
+  "repository": "testrepository",
+  "include": [
+    "./base_component_a.json",
+    "./base_component_b.json",
+    "./ext_component_c.json",
+    "./ext_component_a.json"
+  ],
+  "components": []
+}

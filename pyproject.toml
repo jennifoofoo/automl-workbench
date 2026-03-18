@@ -1,0 +1,46 @@
+[tool.poetry]
+name = "automl-workbench"
+version = "1.0.0"
+description = "A modular, distributed AutoML platform for combined algorithm selection and hyperparameter optimization (CASH), featuring meta-learning capabilities including performance prediction, warm starting, and search space reduction."
+authors = ["Jennifer Nikolovic", "Anna Lappe", "Anna Tsaan", "Felix Mozet", "Johannes Bauch", "Katharina Bauer", "Mohammad Taha", "Oscar Schmidt", "Richard Beiersdorf", "Sarah Gerner", "Tim Bücher"]
+readme = "README.md"
+packages = [
+    {include = "backend/optimizer/*.py"},
+    {include = "backend/evaluator/*.py"},
+    {include = "backend/flask/*.py"},
+    {include = "backend/controller/*.py"},
+    {include = "db/interface_pb2*.py"},
+]
+
+[tool.poetry.dependencies]
+python = "^3.10"
+numpy = "^1.23.4"
+pydantic = "^1.10.2"
+protobuf = "^4.21.9"
+grpcio = "^1.51.1"
+grpcio-tools = "^1.51.1"
+scikit-learn = "1.1.3"
+matplotlib = "^3.6.2"
+openml = "^0.13.0"
+xgboost = "^1.7.1"
+setuptools = "^65.6.0"
+flask = "^2.2.2"
+flask-cors = "^3.0.10"
+pandas = "^1.5.2"
+pymongo = {extras = ["srv"], version = "^4.3.3"}
+argparse = "^1.4.0"
+swig = "^4.1.1.post0"
+smac = "^2.1.0"
+amltk = {extras = ["smac"], version = "^1.4.0"}
+rich = "^13.7.0"
+configspace = "^1.2.0"
+
+[tool.poetry.group.dev.dependencies]
+autopep8 = "^2.0.1"
+pytest = "*"
+pytest-cov = "^4.0.0"
+coverage = "^6.5.0"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"

@@ -1,0 +1,23 @@
+# unsere parameter file mit adresse der grammar file, zum verwenden bis die einbindung der Parameter funktioniert
+CACHE:                  True
+CODON_SIZE:             100000
+CROSSOVER:              variable_onepoint
+CROSSOVER_PROBABILITY:  0.75
+DATASET_TRAIN:          Banknote/Train.csv
+DATASET_TEST:           Banknote/Test.csv
+DEBUG:                  False
+ERROR_METRIC:           f1_score
+GENERATIONS:            50
+MAX_GENOME_LENGTH:      500
+GRAMMAR_FILE:           searchspace.bnf
+INITIALISATION:         PI_grow
+INVALID_SELECTION:      False
+MAX_INIT_TREE_DEPTH:    10
+MAX_TREE_DEPTH:         17
+MUTATION:               int_flip_per_codon
+POPULATION_SIZE:        10
+FITNESS_FUNCTION:       sep_ff
+REPLACEMENT:            generational
+SELECTION:              tournament
+TOURNAMENT_SIZE:        2
+VERBOSE: 				False

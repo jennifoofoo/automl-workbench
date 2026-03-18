@@ -1,0 +1,48 @@
+{
+    "component": {
+      "name": "sklearn.pipeline.make_pipeline",
+      "providedInterface": [
+        "MLPipeline",
+        "AbstractClassifier"
+      ],
+      "requiredInterface": [
+        {
+          "id": "learner",
+          "name": "BasicClassifier"
+        }
+      ],
+      "parameters": []
+    },
+    "parameterValues": {},
+    "satisfactionOfRequiredInterfaces": {
+        "learner": {
+            "component": {
+                "name": "xgboost.XGBClassifier", 
+                "providedInterface": ["AbstractClassifier", "BasicClassifier", "BaseLearner"],
+                "requiredInterface": [],
+                "parameters": [
+                    {"name": "max_depth", "default": 6, "type": "int", "min": 1, "max": 11
+                    }, 
+                    {"name": "learning_rate", "default": 0.001, "type": "cat", "values": ["0.001", "0.01", "0.1", "0.5", "1.0"]
+                    },
+                    {"name": "booster", "default": "gbtree", "type": "cat", "values": ["gbtree", "gblinear", "dart"]
+                    },
+                    {"name": "subsample", "default": 0.53, "type": "double", "min": 0, "max": 1
+                    },
+                    {"name": "min_child_weight", "default": 11, "type": "int", "min": 2, "max": 21
+                    },
+                    {"name": "importance_type", "default": "gain", "type": "cat", "values": ["gain", "weight", "cover", "total_gain", "total_cover"]
+                    }
+                ]
+            },
+            "parameterValues": {
+                "max_depth": 4, 
+                "learning_rate": "0.1", 
+                "booster": "gblinear", 
+                "subsample": 0.4602461491347192, 
+                "min_child_weight": 11, 
+                "importance_type": "cover"
+            }, "satisfactionOfRequiredInterface": {}
+        }
+    }
+}

@@ -1,0 +1,239 @@
+syntax = "proto3";
+
+package AutoMLWorkbench;
+
+option java_multiple_files = true;
+option java_package = "de.lrz.gitlab.automl";
+option java_outer_classname = "Interface";
+
+message Candidate {
+        string componentDescription = 1; //is a JSON String description
+        float shareOfTrainingInstances = 2;
+        sint32 id = 3;
+}
+        
+message Function {
+    string name = 1;
+    optional double result = 2;
+}
+
+message EvaluationData {
+    Candidate candidate = 1;
+    repeated Function function = 2;
+    optional sint32 id = 3;
+    enum status {
+        NOT_SPECIFIED = 0; //standard/initial value
+        SUCCESSFUL = 1; //when no error occured
+        TIMEOUT = 2;
+        CRASH_ONCONSTRUCTION = 3;
+        CRASH_ONFIT = 4;
+    }
+    status evaluationStatus = 4;
+    string errorDescription = 5; //empty when no problem occurred
+    string startTime = 6;
+    string endTime = 7;
+    }
+
+message EvaluationReport {
+    repeated EvaluationData report = 1;
+}
+
+message Candidates {
+    repeated Candidate candidate = 1;
+    optional double runId = 2;
+}
+
+message SetUpRequest{
+    SearchSpace searchSpace = 1;
+    Label label = 2;
+    OptimizationFunction functions =3;
+    int32 evaluatorPort = 5; 
+    int32 optimizerPort = 6;
+    optional  DatasetInfo datasetinfo = 4;
+    optional int32 number_of_warm_starting_candidates = 7;
+    optional string components_mode = 8;
+}
+
+message CandidateRequest {
+    int32 numberOfCandidates = 1;
+    optional SearchSpace searchSpace = 2; //deprecated, use set up rpc instead
+    optional Label label = 3; //deprecated, use set up rpc instead
+    optional OptimizationFunction functions = 4; //deprecated, use set up rpc instead
+    optional EvaluationReport evaluationReport = 5;
+}
+
+message SearchSpaceRequest {
+    SearchSpace searchSpace = 1;
+    string mode = 2;
+}
+
+message OptimizationFunction {
+    repeated string optimizationFunctions = 1;
+}
+
+message EvaluatorConfigOptions {
+    string configuration = 1;
+}
+
+message ConfigurableParameter {
+    string name = 1;
+    enum type  {
+        NOT_SPECIFIED = 0; //standard
+        INTEGER = 1;
+        SUBSET = 2;
+        CATEGORICAL = 3;
+        DOUBLE = 4;
+        STRING = 5;
+        UPLOAD = 6;
+    }
+    type paramType = 2;
+    oneof value {
+        sint32 intValue = 3;
+        double doubleVal = 4;
+        string stringval = 5;
+        SubSet subSet = 6;
+        emptyMessage nonSetParameter = 7;
+    }
+    optional NumericalValue min = 9;
+    optional NumericalValue max = 10;
+    optional CategoricalDomain catDomain = 11;
+    //https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/file#unique_file_type_specifiers
+    //necessary for upload
+    optional string acceptedFileTypes = 12;
+}
+
+message FileUploadMessage{
+    oneof value {
+        bytes chunk = 1;
+        string name = 2;
+    }
+}
+
+message CategoricalDomain {
+    repeated string catValues = 1;
+}
+
+message NumericalValue {
+    oneof numericalValue {
+        sint32 intValue = 1;
+        double doubleValue = 2;
+    }
+}
+
+message ConfigOptions {
+    repeated ConfigurableParameter parameters = 1;
+}
+
+message SuccessReport {
+    bool success = 1;
+    string errorDescription = 2;
+    optional ConfigOptions updatedConfigOptions = 3;
+}
+
+message PortAddresses {
+    sint32 optimizerPort = 1;
+    sint32 evaluatorPort = 2;
+    sint32 metalearnerPort = 3;
+}
+
+message PortSignIn{
+    string moduleName = 1;
+    enum ComponentClass {
+        NOT_SPECIFIED = 0; //standard/initial value
+        EVALUATOR = 1;
+        OPTIMIZER = 2;
+        CONTROLLER = 3;
+        FRONTEND = 4;
+        METALEARNER = 5;
+        
+    }
+    ComponentClass componentClass = 2;
+    sint32 modulePort = 3;
+}
+
+message emptyMessage {
+    //this message is used as a substitute for passing no parameters
+}
+
+message SearchSpace{
+    string nameOfSearchSpace = 1;
+    repeated string components =2;
+}
+
+
+message Label{
+    string name_of_label = 1;
+}
+
+
+message Labels{
+    repeated Label names_of_labels = 1;
+}
+
+message SubSet{
+    repeated string element = 1;
+}
+
+message PortNameSet{
+    string componentName =1;
+    sint32 port =2;
+}
+
+message PortLists{
+    repeated PortNameSet evaluators =1;
+    repeated PortNameSet optimizers =2;
+    repeated PortNameSet controllers =3;
+    repeated PortNameSet metalearners =4;
+}
+
+message KeyValuePair{
+    string key = 1;
+    string value = 2;
+}
+
+message DatasetInfo{
+    repeated KeyValuePair keyValuePair = 1;
+}
+
+service Evaluator {
+    rpc getSearchSpace(emptyMessage) returns (SearchSpace) {}
+    rpc evaluateCandidates(Candidates) returns (EvaluationReport) {}
+    rpc getEvaluatorConfig(emptyMessage) returns (ConfigOptions) {}
+    rpc setEvaluatorConfig(ConfigurableParameter) returns (SuccessReport) {}
+    rpc resetEvaluatorConfig(emptyMessage) returns (ConfigOptions) {}
+    rpc getLabel(emptyMessage) returns (Label) {}
+    rpc getOptimizationFunction (emptyMessage) returns (OptimizationFunction) {}
+    rpc uploadDataSet (stream FileUploadMessage) returns (SuccessReport) {}
+    rpc getDatasetInfo(emptyMessage) returns (DatasetInfo) {}
+}
+
+service Optimizer {
+    rpc setUp(SetUpRequest) returns (SuccessReport) {}
+    rpc requestCandidates(CandidateRequest) returns (Candidates) {}
+    rpc getOptimizerConfig(emptyMessage) returns (ConfigOptions) {}
+    rpc setOptimizerConfig(ConfigurableParameter) returns (SuccessReport) {}
+    rpc resetOptimizerConfig(emptyMessage) returns (ConfigOptions) {}
+}
+
+service Controller {
+    rpc runController(PortAddresses) returns (EvaluationReport) {}
+    rpc getControllerConfig(emptyMessage) returns (ConfigOptions) {}
+    rpc setControllerConfig(ConfigurableParameter) returns (SuccessReport) {}
+    rpc resetControllerConfig(emptyMessage) returns (ConfigOptions) {}
+}
+
+service Frontend{
+    rpc registerComponent(PortSignIn) returns (SuccessReport){}
+    rpc getComponentPorts(emptyMessage) returns (PortAddresses) {}
+    rpc sendPorts(emptyMessage) returns (PortLists) {}
+}
+
+service MetaLearner {
+    rpc setUp(SetUpRequest) returns (SuccessReport) {}
+    rpc getWarmstartingCandidates(CandidateRequest) returns (EvaluationReport){}
+    rpc getReducedSearchSpace(SearchSpaceRequest) returns (SearchSpace) {}
+    rpc getPredictedEvaluation(Candidates) returns (EvaluationReport){}
+    rpc getMetaLearnerConfig(emptyMessage) returns (ConfigOptions){}
+    rpc setMetaLearnerConfig(ConfigurableParameter) returns (SuccessReport) {}
+    rpc resetMetaLearnerConfig(emptyMessage) returns (ConfigOptions) {}
+}

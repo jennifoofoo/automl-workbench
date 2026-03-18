@@ -1,0 +1,26 @@
+{
+   "sklearn.metrics.accuracy_score":{
+      "y_pred":"prediction",
+      "y_true":"targets"
+   },
+   "sklearn.metrics.log_loss":{
+      "y_pred":"predict_proba",
+      "y_true":"targets"
+   },
+   "sklearn.metrics.roc_auc_score":{
+      "y_true":"targets",
+      "y_score":"predict_proba",
+      "average":"macro",
+      "multi_class":"ovr"
+   },
+   "sklearn.metrics.f1_score":{
+      "y_true":"targets",
+      "y_pred":"prediction",
+      "average":"weighted"
+   },
+   "sklearn.metrics.precision_score":{
+      "y_true":"targets",
+      "y_pred":"prediction",
+      "average":"weighted"
+   }
+}

@@ -1,0 +1,29 @@
+version: "3.9"
+services:
+
+  backend:
+    image: automlbackend
+    container_name: amlwb_backend
+    tty: true
+    ports:
+      - 3000:3000
+      - 50000:50000
+    volumes:
+      - ./:/home/ubuntu/sep-automlworkbench
+
+  mongodb:
+    image: mongo:latest
+    container_name: mongodb
+    environment:
+        MONGO_INITDB_ROOT_USERNAME: mongo-admin
+        MONGO_INITDB_ROOT_PASSWORD: mongo-admin
+        MONGO_INITDB_DATABASE: automl
+    ports:
+        - 27017:27017
+    volumes:
+        - ./db/mongo-init.js:/docker-entrypoint-initdb.d/mongo-init.js:ro
+        - mongodbdata:/data/db
+
+volumes:
+  mongodbdata:
+    external: false

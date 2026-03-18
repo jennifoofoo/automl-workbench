@@ -1,0 +1,26 @@
+{"component": {
+  "name": "sklearn.pipeline.make_pipeline",
+  "providedInterface": ["MLPipeline", "AbstractClassifier"],
+  "requiredInterface": [{"id": "learner", "name": "BasicClassifier"}, {"id": "preprocessor", "name": "AbstractPreprocessor"}],
+  "parameters": []},
+  "parameterValues": {},
+  "satisfactionOfRequiredInterfaces": {
+    "learner": {
+      "component": {
+        "name": "sklearn.neural_network.MLPClassifier",
+        "providedInterface": ["AbstractClassifier", "BasicClassifier", "BaseLearner"],
+        "requiredInterface": [],
+        "parameters": [{"name": "alpha", "default": 0.0001, "type": "cat", "values": ["0.0001", "0.001", "0.01", "0.1"]}, {"name": "learning_rate_init", "default": 0.001, "type": "cat", "values": ["0.001", "0.01", "0.1", "0.5", "1.0"]}]},
+      "parameterValues": {
+        "alpha": "0.001",
+        "learning_rate_init": "0.001"},
+      "satisfactionOfRequiredInterfaces": {}
+    },
+    "preprocessor": {
+      "component": {
+        "name": "sklearn.decomposition.PCA",
+        "providedInterface": ["sklearn.decomposition.PCA", "DecompositionPreprocessing", "AbstractPreprocessor", "BasicPreprocessor"],
+        "requiredInterface": [],
+        "parameters": [{"name": "svd_solver", "default": "randomized", "type": "cat", "values": ["randomized"]}, {"name": "iterated_power", "default": 6, "type": "int", "min": 1, "max": 11}]},
+      "parameterValues": {"svd_solver": "randomized", "iterated_power": 8},
+      "satisfactionOfRequiredInterfaces": {}}}}

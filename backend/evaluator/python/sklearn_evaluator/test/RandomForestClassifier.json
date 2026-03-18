@@ -1,0 +1,29 @@
+{  
+    componentDescription:"{
+	    \"name\": \"sklearn.ensemble.RandomForestClassifier\",
+	    \"providedInterface\"[\"EnsembleClassifier\", \"AbstractClassifier\" \"BasicClassifier\", \"BaseLearner\"], 
+	    \"requiredInterface\": [], 
+	    \"parameters\": [
+		    {\"name\": \"n_estimators\", \"default\": 100, \"type\": \"int\", \"min\": 100, \"max\": 100},
+            {\"name\": \"criterion\", \"default\": \"gini\", \"type\": \"cat\", \"values\": 		[\"gini\", \"entropy\"]},
+            \"name\": \"max_features\", \"default\": \"auto\", \"type\": \"cat\", \"values\": [\"auto\", \"sqrt\", \"log2\"]},
+            {\"name\": \"min_samples_split\", \"default\": 11, \"type\": \"int\", \"min\": 2, \"max\": 21},
+            {\"name\": \"min_samples_leaf\", \"default\": 11, \"type\": \"int\", \"min\": 1, \"max\": 21},
+            {\"name\": \"bootstrap\", \"default\": \"True\", \"type\": \"cat\", \"values\": [\"True\", \"False\"]}],
+        \"parameterValues\":
+            {\"n_estimators\": 100, \"criterion\": \"entropy\", \"max_features\": \"sqrt\", \"min_samples_split\": 5, \"min_samples_leaf\": 19, \"bootstrap\": \"True\"}, \"satisfactionOfRequiredInterface\": {}}"
+
+
+
+{
+  componentDescription:
+        "{\"name\": \"sklearn.neighbors.KNeighborsClassifier\",
+        \"providedInterface\":
+            [\"AbstractClassifier\", \"BasicClassifier\", \"BaseLearner\"],
+            \"requiredInterface\": [],
+            \"parameters\": [
+                {\"name\": \"n_neighbors\", \"default\": 51, \"type\": \"int\", \"min\": 1, \"max\": 100},
+                {\"name\": \"weights\", \"default\": \"uniform\", \"type\": \"cat\", \"values\": [\"uniform\", \"distance\"]},
+                {\"name\": \"p\", \"default\": 1, \"type\": \"cat\", \"values\": [\"1\", \"2\"]}
+            ],
+            \"parameterValues\": {\"n_neighbors\": 77, \"weights\": \"uniform\", \"p\": \"2\"}, \"satisfactionOfRequiredInterface\": {}}"

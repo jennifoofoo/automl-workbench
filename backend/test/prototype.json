@@ -1,0 +1,110 @@
+{
+    "component": {
+      "name": "sklearn.pipeline.make_pipeline",
+      "providedInterface": [
+        "MLPipeline",
+        "AbstractClassifier"
+      ],
+      "requiredInterface": [
+        {
+          "id": "learner",
+          "name": "BasicClassifier"
+        },
+        {
+          "id": "preprocessor",
+          "name": "AbstractPreprocessor"
+        }
+      ],
+      "parameters": []
+    },
+    "parameterValues": {},
+    "satisfactionOfRequiredInterfaces": {
+      "learner": {
+        "component": {
+          "name": "sklearn.ensemble.ExtraTreesClassifier",
+          "providedInterface": [
+            "AbstractClassifier",
+            "BasicClassifier",
+            "BaseLearner"
+          ],
+          "requiredInterface": [],
+          "parameters": [
+            {
+              "name": "criterion",
+              "default": "gini",
+              "type": "cat",
+              "values": [
+                "gini",
+                "entropy"
+              ]
+            },
+            {
+              "name": "max_features",
+              "default": "auto",
+              "type": "cat",
+              "values": [
+                "auto",
+                "sqrt",
+                "log2"
+              ]
+            },
+            {
+              "name": "min_samples_split",
+              "default": 2,
+              "type": "int",
+              "min": 2,
+              "max": 21
+            },
+            {
+              "name": "min_samples_leaf",
+              "default": 11,
+              "type": "int",
+              "min": 1,
+              "max": 21
+            },
+            {
+              "name": "bootstrap",
+              "default": "False",
+              "type": "cat",
+              "values": [
+                "True",
+                "False"
+              ]
+            }
+          ]
+        },
+        "parameterValues": {
+          "criterion": "entropy",
+          "max_features": "sqrt",
+          "min_samples_split": 15,
+          "min_samples_leaf": 10,
+          "bootstrap": "False"
+        },
+        "satisfactionOfRequiredInterfaces": {}
+      },
+      "preprocessor": {
+        "component": {
+          "name": "sklearn.kernel_approximation.RBFSampler",
+          "providedInterface": [
+            "sklearn.kernel_approximation.RBFSampler",
+            "AbstractPreprocessor",
+            "BasicPreprocessor"
+          ],
+          "requiredInterface": [],
+          "parameters": [
+            {
+              "name": "gamma",
+              "default": 0.505,
+              "type": "double",
+              "min": 0,
+              "max": 1
+            }
+          ]
+        },
+        "parameterValues": {
+          "gamma": 0.47829056186163155
+        },
+        "satisfactionOfRequiredInterfaces": {}
+      }
+    }
+  }

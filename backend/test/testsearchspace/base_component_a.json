@@ -1,0 +1,68 @@
+{
+  "repository" : "test_search_space",
+  "include" : [ ],
+  "components" : [ {
+    "name" : "base_component_a",
+    "providedInterface" : [ "interface_a" ],
+    "requiredInterface" : [ ],
+    "parameters" : [ {
+      "name" : "criterion",
+      "default" : "gini",
+      "type" : "cat",
+      "values" : [ "gini", "entropy" ]
+    }, {
+      "name" : "max_depth",
+      "type" : "int",
+      "default" : 7,
+      "min" : 1,
+      "max" : 11,
+      "minInterval" : 1,
+      "refineSplits" : 2
+    }, {
+      "name" : "double_parameter",
+      "type" : "double",
+      "default" : 1.35,
+      "min" : 1.0,
+      "max" : 3.0,
+      "minInterval" : 0.2,
+      "refineSplits" : 8
+    }, {
+      "name" : "boolean",
+      "type" : "cat",
+      "default" : "False",
+      "values" : [ "True", "False" ]
+    },
+      {
+        "name" : "boolean2",
+        "type" : "cat",
+        "default" : "True",
+        "values" : [ "True", "False" ]
+      }
+    ],
+    "dependencies" : [ {
+      "pre" : "boolean in {True}",
+      "post" : "double_parameter in [1.0, 2.0]"
+    },
+      {
+        "pre" : "criterion in {entropy}",
+        "post" : "max_depth in {1, 3, 5, 7, 9, 11}"
+      },
+      {
+        "pre" : "boolean2 in {True}",
+        "post" : "max_depth in {1, 3, 5, 7, 9, 11}"
+      },
+      {
+        "pre" : "boolean2 in {False}",
+        "post" : "double_parameter in [1.0, 1.5]"
+      },
+      {
+        "pre" : "criterion in {entropy}",
+        "post" : "double_parameter in [1.3, 1.5]"
+      },
+      {
+        "pre" : "double_parameter in [2.0, 3.0]",
+        "post" : "max_depth in {1, 5, 7, 9, 11}"
+      }
+    ]
+  } ]
+}

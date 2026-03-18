@@ -1,0 +1,11 @@
+{
+	"repository": "ML2-Plan for MEKA",
+	"include": [
+		"./meka-full-base.json",
+		"./meka-reduced-meta.json",
+		"../weka/base/index.json",
+		"../weka/meta/index.json"
+	],
+	"parameters": [],
+	"components": []
+}

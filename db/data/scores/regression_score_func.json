@@ -1,0 +1,21 @@
+{
+   "sklearn.metrics.r2_score":{
+      "y_pred":"prediction",
+      "y_true":"targets"
+   },
+   "sklearn.metrics.root_mean_squared_error": {
+      "y_pred": "prediction",
+      "y_true": "targets",
+      "squared": "False"
+   },
+   "sklearn.metrics.mean_squared_error": {
+      "y_pred": "prediction",
+      "y_true": "targets",
+      "squared": "True"
+
+   },
+   "sklearn.metrics.mean_absolute_error": {
+      "y_true": "targets",
+      "y_pred": "prediction"
+   }
+}

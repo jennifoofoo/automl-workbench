@@ -1,0 +1,23 @@
+{
+  "repository": "ext_component_c",
+  "include": [],
+  "components": [
+    {
+      "name": "ext_component_c",
+      "providedInterface": [
+        "interface_c"
+      ],
+      "requiredInterface": [
+        {
+          "id": "A",
+          "name": "interface_a"
+        },
+        {
+          "id": "A2",
+          "name": "interface_a"
+        }
+      ],
+      "parameters": []
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "repository" : "sklearn.dummy.DummyClassifier",
+  "include" : [ ],
+  "components" : [ {
+    "name" : "base_component_b",
+    "providedInterface" : [ "interface_b" ],
+    "requiredInterface" : [ ],
+    "parameters" : [ {
+      "name" : "strategy",
+      "type" : "cat",
+      "values" : [ "stratified", "most_frequent", "prior" ],
+      "default" : "stratified"
+    } ]
+  } ]
+}

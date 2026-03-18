@@ -1,0 +1,69 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+dist/
+build/
+*.egg
+.pytest_cache/
+.coverage
+coverage.xml
+htmlcov/
+myenv/
+.venv/
+venv/
+
+# Poetry
+# Keep pyproject.toml and poetry.lock committed
+
+# Java / Gradle
+backend/optimizer/java/GeneticOptimizer/build/
+backend/optimizer/java/GeneticOptimizer/.gradle/
+backend/optimizer/java/GeneticOptimizer/bin/
+backend/evaluator/java/MultilabelEvaluator/build/
+backend/evaluator/java/MultilabelEvaluator/.gradle/
+backend/evaluator/java/MultilabelEvaluator/bin/
+*.iml
+
+# Node / Frontend
+frontend/node_modules/
+frontend/build/
+frontend/npm-debug.log*
+frontend/yarn-debug.log*
+frontend/yarn-error.log*
+frontend/.pnp
+frontend/.pnp.js
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+.bash_history
+
+# Logs
+*.log
+
+# Docker / MongoDB data
+db/data/_mdb_catalog.wt
+db/data/.bash_history
+db/data/.mongodb
+db/data/collection*
+db/data/diagnostic.data
+db/data/index*
+db/data/journal
+db/data/mongod.lock
+db/data/sizeStorer.wt
+db/data/storage.bson
+db/data/WiredTiger*
+
+# Temporary / generated
+temp/
+public/
