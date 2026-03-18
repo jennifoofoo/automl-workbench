@@ -2,7 +2,7 @@
 
 A modular, distributed platform for automated machine learning (AutoML). The system solves the **Combined Algorithm Selection and Hyperparameter Optimization (CASH)** problem through a microservice architecture with pluggable optimizers, evaluators, and controllers.
 
-The base platform was built collaboratively during a software engineering project at LMU Munich (WiSe 2022/23). I then designed and implemented the **meta-learning layer** as my Bachelor's thesis — adding warm starting, search space reduction, and performance prediction to accelerate the optimization process.
+I co-developed the base platform as part of a team during a software engineering project at LMU Munich (WiSe 2022/23), then extended it with a **meta-learning layer** as my Bachelor's thesis — adding warm starting, search space reduction, and performance prediction to accelerate the optimization process.
 
 ## My Contribution: Meta-Learning Layer
 
@@ -181,4 +181,4 @@ poetry run pytest backend/test/ -v
 
 ## License
 
-Base platform: LMU Munich SEP team, WiSe 2022/23. Meta-learning extension: Jennifer Nikolovic, Bachelor's thesis, 2024.
+Base platform: co-developed with a team at LMU Munich (SEP, WiSe 2022/23). Meta-learning extension: Jennifer Nikolovic, Bachelor's thesis, 2024.
